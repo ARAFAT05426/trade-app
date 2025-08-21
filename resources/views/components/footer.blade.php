@@ -70,7 +70,7 @@
             {{-- Links --}}
             @foreach ($links as $title => $items)
                 <div class="space-y-3.5">
-                    <h3 class="h4 font-lora">{{ $title }}</h3>
+                    <h3 class="h4 font-montserrat">{{ $title }}</h3>
                     <ul class="space-y-2 text-sm">
                         @foreach ($items as $item)
                             <li>
@@ -91,10 +91,10 @@
         <div
             class="border-y-0.25 border-carbon py-5 my-5 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
             <div class="space-y-3.5">
-                <h4 class="h6 font-lora">We Accept</h4>
+                <h4 class="h6 font-montserrat">We Accept</h4>
                 <div class="flex flex-wrap gap-2.5">
                     @foreach ($payments as $payment)
-                        <div class="bg-light text-black px-3.5 py-0.5 rounded-xs text-xs">{{ $payment }}</div>
+                        <div class="bg-body text-black px-3.5 py-0.5 rounded-xs text-xs">{{ $payment }}</div>
                     @endforeach
                 </div>
             </div>

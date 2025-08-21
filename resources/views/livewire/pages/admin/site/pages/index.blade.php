@@ -25,7 +25,7 @@ new class extends Component {
         @endif
     @endforeach
 
-    <div class="bg-light p-5 overflow-x-auto">
+    <div class="bg-body p-5 overflow-x-auto">
 
         <div class="flex-end mb-5">
             <a href="{{ route('site.pages.create') }}" class="btn-primary px-4 py-2 text-sm">
@@ -35,7 +35,7 @@ new class extends Component {
 
         <div class="w-full" wire:loading.remove>
             <table class="w-full text-sm border border-dashed">
-                <thead class="bg-gray-50/50 uppercase">
+                <thead class="bg-gray-100/75 uppercase">
                     <tr class="tracking-wider">
                         <th class="px-5 p-4 border border-dashed font-semibold text-center">#</th>
                         <th class="px-5 p-4 border border-dashed font-semibold text-left">Name</th>
@@ -46,7 +46,7 @@ new class extends Component {
                 </thead>
                 <tbody>
                     @forelse($pages as $index => $page)
-                        <tr class="hover:bg-muted/75">
+                        <tr class="hover:bg-gray-100/75">
                             <td class="px-5 py-2 text-center border border-dashed">
                                 {{ ($pages->currentPage() - 1) * $pages->perPage() + $index + 1 }}
                             </td>
@@ -63,13 +63,15 @@ new class extends Component {
                             </td>
                             <td class="px-5 py-2 border border-dashed">
                                 <div class="flex justify-center gap-2">
+                                    <a href="{{ route('page.show', $page->slug) }}"
+                                        class="p-1.5 bg-blue-100 text-blue-600 hover:bg-blue-50 border-0.25 border-dashed border-blue-600 rounded-xs transition-colors duration-200"
+                                        title="Show">
+                                        <x-icons.eye class="size-3.5" />
+                                    </a>
                                     <a href="{{ route('site.pages.edit', $page->id) }}"
                                         class="p-1.5 bg-green-100 text-green-600 hover:bg-green-50 border-0.25 border-dashed border-green-600 rounded-xs transition-colors duration-200"
                                         title="Edit">
-                                        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                        </svg>
+                                        <x-icons.edit class="size-4" />
                                     </a>
                                 </div>
                             </td>
@@ -92,7 +94,7 @@ new class extends Component {
         {{-- Loading State --}}
         <div class="w-full" wire:loading>
             <table class="w-full text-sm border border-dashed animate-pulse">
-                <thead class="bg-gray-50/50 uppercase">
+                <thead class="bg-gray-100/75 uppercase">
                     <tr class="tracking-wider">
                         @for ($k = 0; $k < 5; $k++)
                             <th class="px-5 py-4 border border-dashed font-semibold text-center">---</th>

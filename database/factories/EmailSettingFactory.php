@@ -18,13 +18,13 @@ class EmailSettingFactory extends Factory
     {
         return [
             'mail_mailer' => 'smtp',
-            'mail_host' => $this->faker->domainName(),
-            'mail_port' => $this->faker->randomElement([465, 587, 2525]),
-            'mail_username' => $this->faker->userName(),
-            'mail_password' => $this->faker->password(12, 20),
-            'mail_encryption' => $this->faker->randomElement(['tls', 'ssl', null]),
-            'mail_from_address' => $this->faker->safeEmail(),
-            'mail_from_name' => $this->faker->company(),
+            'mail_host' => 'smtp.gmail.com',
+            'mail_port' => 465,
+            'mail_username' => 'arafatkhan2723285426@gmail.com',
+            'mail_password' => 'larabdzwwarqmctx',
+            'mail_encryption' => 'ssl',
+            'mail_from_address' => 'arafatkhan2723285426@gmail.com',
+            'mail_from_name' => 'khan05426',
         ];
     }
 }

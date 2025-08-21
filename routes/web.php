@@ -1,15 +1,13 @@
 <?php
 
-use App\Http\Controllers\admin\EmailSettingController;
-use App\Http\Controllers\admin\ProductCategoryController;
-use App\Http\Controllers\admin\ProductController as AdminProductController;
-use App\Http\Controllers\admin\HeroSlideController;
-use App\Http\Controllers\CheckoutController;
-use App\Http\Controllers\PageController;
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\SiteSettingController;
-use App\Models\Page;
+use App\Http\Controllers\admin\FaqController;
+use App\Http\Controllers\admin\PackagePhasesController;
+use App\Http\Controllers\admin\PackagesController;
+use App\Http\Controllers\admin\PagesController;
 use Illuminate\Support\Facades\Route;
+use App\Models\EmailSetting;
+use App\Models\SiteSetting;
+use App\Models\Page;
 
 Route::get('/', function () {
     $meta = Page::where('slug', '/')->first();
@@ -18,10 +16,6 @@ Route::get('/', function () {
         'meta' => $meta,
     ]);
 })->name('home');
-
-Route::resource('products', ProductController::class);
-
-Route::resource('checkout', CheckoutController::class);
 
 Route::get('/faqs', function () {
     return view('pages.guest.faqs');
@@ -44,18 +38,43 @@ Route::view('profile', 'profile')
     ->name('profile');
 
 Route::prefix('/admin')->name('admin.')->group(function () {
-    Route::resource('/products', AdminProductController::class);
-    Route::resource('/categories', ProductCategoryController::class);
+    Route::resource('/packages', PackagesController::class);
+    Route::resource('/phases', PackagePhasesController::class);
 });
 
 Route::prefix('/site')->name('site.')->group(function () {
-    Route::resource('/hero-slides', HeroSlideController::class);
-    Route::resource('/pages', PageController::class);
+    Route::resource('/pages', PagesController::class);
+    Route::resource('/faqs', FaqController::class);
 });
 
 Route::prefix('/settings')->name('settings.')->group(function () {
-    Route::get('/site', [SiteSettingController::class, 'edit'])->name('edit');
-    Route::get('/email', [EmailSettingController::class, 'edit'])->name('email.edit');
+
+    Route::get('/', function () {
+        try {
+            $site = SiteSetting::firstOrCreate();
+            return view('pages.admin.setting.edit', compact('site'));
+        } catch (\Exception $e) {
+            return redirect()
+                ->back()
+                ->withErrors(['failed' => 'Failed to load site settings. Please try again.']);
+        }
+    })->name('index');
+
+    Route::get('/email', function () {
+        try {
+            $email = EmailSetting::firstOrCreate();
+            return view('pages.admin.setting.email.edit', compact('email'));
+        } catch (\Exception $e) {
+            return redirect()
+                ->back()
+                ->withErrors(['failed' => 'Failed to load email settings. Please try again.']);
+        }
+    })->name('email');
 });
+
+Route::get('/{slug}', function ($slug) {
+    $page = Page::where('slug', $slug)->firstOrFail();
+    return view('pages.guest.show', compact('page'));
+})->name('page.show');
 
 require __DIR__ . '/auth.php';

@@ -9,11 +9,18 @@
 
     <title>{{ config('app.name', 'Laravel') }} Admin</title>
 
+    @if ($site_setting?->favicon_path)
+        <link rel="icon" type="image/png" href="{{ Storage::url($site_setting->favicon_path) }}">
+        <link rel="apple-touch-icon" href="{{ Storage::url($site_setting->favicon_path) }}">
+    @else
+        <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    @endif
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
 
     <!-- Scripts -->
@@ -26,10 +33,10 @@
     $sidebarSections = require resource_path('views/items/sidebar-items.php');
 @endphp
 
-<body class="flex h-screen bg-accent font-josefin">
+<body class="flex h-screen font-montserrat">
     <x-side-bar :sections="$sidebarSections" />
     <div class="flex-1 flex flex-col gap-1.5 mx-2.5 overflow-hidden">
-        <header class="bg-light border-b p-4 flex items-center justify-between">
+        <header class="bg-body border-b p-4 flex items-center justify-between">
             <h1 class="text-xl font-semibold">Admin Panel</h1>
             <div class="flex items-center space-x-4">
             </div>

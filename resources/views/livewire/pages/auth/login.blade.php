@@ -25,7 +25,7 @@ new #[Layout('layouts.guest')] class extends Component {
 ?>
 
 <main>
-    <x-breadcrumb :title="'Login'" :items="[['label' => 'Home', 'url' => route('home')], ['label' => 'Sign In']]" />
+    <x-common.breadcrumb :title="'Login'" :items="[['label' => 'Home', 'url' => route('home')], ['label' => 'Sign In']]" />
     <section class="py-8 md:py-12 xl:py-16">
         <div class="container flex-center">
             <form class="w-full max-w-md p-8 space-y-3.5 border-0.25" wire:submit="login">

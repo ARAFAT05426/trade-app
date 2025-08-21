@@ -2,12 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\ProductCategory;
 use Illuminate\Database\Seeder;
 use App\Models\EmailSetting;
+use App\Models\Faq;
+use App\Models\Package;
+use App\Models\PackagePhase;
 use App\Models\SiteSetting;
-use App\Models\HeroSlide;
-use App\Models\Product;
 use App\Models\User;
 
 class DatabaseSeeder extends Seeder
@@ -21,17 +21,28 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
-            'password' => 'Pa$$w0rd!'
+            'password' => bcrypt('Pa$$w0rd!') // Always hash passwords
         ]);
 
-        // Seed product categories and products
-        ProductCategory::factory(20)->create();
-        Product::factory(20)->create();
-        HeroSlide::factory(20)->create();
+        // Pages & FAQs
         $this->call(PagesSeeder::class);
+        Faq::factory(20)->create();
 
-        // Seed settings (only one of each)
+        // Site & Email Settings
         SiteSetting::factory()->create();
         EmailSetting::factory()->create();
+
+        // --- Seed Packages with Phases ---
+        Package::factory(5)->create()->each(function ($package) {
+            // For each package, create 2-4 phases
+            $phaseCount = rand(2, 4);
+
+            for ($i = 1; $i <= $phaseCount; $i++) {
+                PackagePhase::factory()->create([
+                    'package_id' => $package->id,
+                    'phase_number' => $i,
+                ]);
+            }
+        });
     }
 }

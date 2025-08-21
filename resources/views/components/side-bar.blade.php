@@ -1,9 +1,9 @@
 @php use Illuminate\Support\Str; @endphp
 
-<aside class="w-[17.5%] bg-light h-screen border-r flex flex-col" x-data="{ open: {} }">
+<aside class="w-[17.5%] bg-body h-screen border-r flex flex-col" x-data="{ open: {} }">
     <!-- Logo Header -->
     <div class="px-5 py-1.5 border-b">
-        <x-common.application-logo href="{{ route('home') }}" class="max-w-12 h-auto text-primary" />
+        <x-common.application-logo href="{{ route('home') }}" class="max-w-20 h-auto text-primary" />
     </div>
 
     <!-- Navigation -->
@@ -12,12 +12,12 @@
             @if (!empty($section['title']))
                 <div class="flex-center text-muted-foreground">
                     <hr class="w-full border-dashed">
-                    <span class="h7 font-lora px-1.5 whitespace-nowrap">{{ $section['title'] }}</span>
+                    <span class="h7 font-montserrat px-1.5 whitespace-nowrap">{{ $section['title'] }}</span>
                     <hr class="w-full border-dashed">
                 </div>
             @endif
 
-            <ul class="mt-1.5 tracking-wider space-y-1">
+            <ul class="mt-1.5 tracking-wider space-y-1.5">
                 @foreach ($section['items'] as $itemIndex => $item)
                     @php
                         $uniqueKey = $sectionIndex . '-' . $itemIndex;
@@ -38,7 +38,7 @@
                         @if ($hasSubLinks)
                             <!-- Dropdown Item -->
                             <div @click="open['{{ $uniqueKey }}'] = !open['{{ $uniqueKey }}']"
-                                class="flex items-center justify-between px-5 md:px-6 py-2.5 md:py-3.5 text-sm cursor-pointer hover:bg-primary/20 transition-all duration-500
+                                class="flex items-center justify-between px-5 md:px-6 py-2.5 md:py-4 text-sm cursor-pointer hover:bg-primary/20 transition-all duration-500
                                     {{ $isActive ? 'bg-primary/10 text-primary font-semibold border-l-[0.375rem] border-primary' : '' }}">
                                 <div class="flex items-center gap-1.5">
                                     @if (!empty($item['icon']))
@@ -84,7 +84,7 @@
                         @else
                             <!-- Simple link item -->
                             <a href="{{ $item['path'] ?? '#' }}"
-                                class="flex items-center justify-between px-5 md:px-6 py-2.5 md:py-3.5 text-sm hover:bg-primary/20 transition-all duration-500
+                                class="flex items-center justify-between px-5 md:px-6 py-2.5 md:py-4 text-sm hover:bg-primary/20 transition-all duration-500
                                 {{ $isActive ? 'bg-primary/10 text-primary font-semibold border-l-[0.375rem] border-primary' : '' }}">
                                 <div class="flex items-center gap-1.5">
                                     @if (!empty($item['icon']))

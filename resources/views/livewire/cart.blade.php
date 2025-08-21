@@ -5,7 +5,7 @@
     <div class="fixed inset-0 bg-black/35 backdrop-blur-lg" @click="$store.cart.close()"></div>
 
     <!-- Cart Panel -->
-    <div class="relative w-full max-w-md h-screen bg-light flex-col-between" x-show="$store.cart.open"
+    <div class="relative w-full max-w-md h-screen bg-body flex-col-between" x-show="$store.cart.open"
         x-transition:enter="transition ease-out duration-300" x-transition:enter-start="translate-x-full"
         x-transition:enter-end="translate-x-0" x-transition:leave="transition ease-in duration-300"
         x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full">
@@ -13,7 +13,7 @@
         <!-- Header -->
         <div class="px-8 py-5 border-b sticky top-0">
             <div class="flex justify-between items-center">
-                <h2 class="h4 font-lora">Your Cart</h2>
+                <h2 class="h4 font-montserrat">Your Cart</h2>
                 <button @click="$store.cart.close()" class="btn px-2.5 py-1.5 text-xs border-0.25 rounded-full">
                     ✕
                 </button>
@@ -99,7 +99,7 @@
 
             <!-- Real footer content -->
             <div wire:loading.remove>
-                <div class="flex-between h4 font-lora">
+                <div class="flex-between h4 font-montserrat">
                     <span class="font-bold">Total:</span>
                     <span class="font-bold">${{ number_format($total, 2) }}</span>
                 </div>

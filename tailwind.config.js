@@ -38,25 +38,27 @@ export default {
                     lg: '800px',
                     xl: '960px',
                     '2xl': '1150px',
-                    '3xl': '1500px',
+                    '3xl': '1420px',
                 },
             },
             fontFamily: {
-                josefin: ['Josefin Sans', 'sans-serif'],
-                lora: ['Lora', 'serif']
+                inter: ['Inter', 'sans-serif'],
+                montserrat: ['Montserrat', 'serif']
             },
             fontSize: {
                 xsm: ['0.5rem', { lineHeight: '0.5rem' }],
                 xxs: ['0.625rem', { lineHeight: '0.75rem' }],
             },
             colors: {
-                light: "#FDFDFC",
-                dark: "#0a0a0a",
+                body: "#F8F8FFBF",
+                carbon: "#232323",
+                dark: "#1c1c1c",
+                primary: "#00D094",
+                secondary: "#1E293B",
                 accent: "#F3F4F6",
-                "txt-light": "#1b1b18",
-                "txt-dark": "#E5E5E5",
-                primary: "#f53003",
-                carbon: "#232424"
+                muted: "#2e2d2d",
+                danger: "#EF4444",
+                success: "#22C55E",
             },
             borderWidth: {
                 '0.25': '0.25px',
@@ -110,6 +112,11 @@ export default {
                     from: { transform: 'scale(1)', opacity: '1' },
                     to: { transform: 'scale(0.5)', opacity: '0' },
                 },
+                'slide-left-right': {
+                    '0%': { transform: 'translateY(-12.5%)' },
+                    '50%': { transform: 'translateY(0)' },
+                    '100%': { transform: 'translateY(-12.5%)' },
+                },
             },
             animation: {
                 'fade-in': 'fade-in 0.5s ease-in forwards',
@@ -117,6 +124,7 @@ export default {
                 'fade-in-down': 'fade-in-down 0.35s ease-in forwards',
                 'zoom-in': 'zoom-in 0.25s ease-out forwards',
                 'zoom-out': 'zoom-out 0.25s ease-out forwards',
+                'slide-left-right': 'slide-left-right 7.5s ease-in-out infinite',
             },
         },
     },

@@ -8,7 +8,7 @@
             </div>
         @endif
 
-        <h2 class="{{ $titleClass ?: 'h3 font-lora capitalize' }}">
+        <h2 class="{{ $titleClass ?: 'h3 font-montserrat capitalize' }}">
             {{ $title }}
         </h2>
     </div>

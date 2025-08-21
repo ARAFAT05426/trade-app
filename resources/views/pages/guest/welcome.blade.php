@@ -1,9 +1,8 @@
 <x-guest-layout :meta="$meta">
-    <livewire:sections.guest.welcome.hero-section />
-    <livewire:sections.guest.welcome.featured-categories />
-    <livewire:sections.guest.welcome.exclusive-products />
-    <livewire:sections.guest.welcome.promo-banners />
-    <livewire:sections.guest.welcome.category-products />
-    <livewire:sections.guest.welcome.what-you-get />
-    <livewire:sections.guest.welcome.top-picks />
+    <livewire:pages.guest.welcome.hero-section />
+    <livewire:pages.guest.welcome.why-use-us />
+    <livewire:pages.guest.welcome.why-us />
+    <livewire:pages.guest.welcome.how-it-work />
+    <livewire:pages.guest.welcome.packages />
+    <livewire:pages.guest.welcome.news-letter />
 </x-guest-layout>

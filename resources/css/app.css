@@ -8,7 +8,7 @@
     outline: none;
     box-sizing: border-box;
     border-color: hsl(240 5.9% 90%);
-    font-family: "Josefin Sans", sans-serif;
+    font-family: "Inter", sans-serif;
 }
 
 html,
@@ -31,14 +31,8 @@ th {
     @apply !whitespace-nowrap
 }
 
-.h1,
-.h2,
-.h3,
-.h4,
-.h5,
-.h6,
-.h7 {
-    @apply font-semibold;
+.h11 {
+    @apply text-4xl xs:text-5xl sm:text-7xl md:text-8xl xl:text-9xl;
 }
 
 .h1 {
@@ -54,19 +48,19 @@ th {
 }
 
 .h4 {
-    @apply tracking-normal text-lg xs:text-xl sm:text-2xl md:text-3xl xl:text-4xl;
+    @apply tracking-wide text-lg xs:text-xl sm:text-2xl md:text-3xl xl:text-4xl;
 }
 
 .h5 {
-    @apply tracking-normal text-base xs:text-lg sm:text-xl md:text-2xl xl:text-3xl;
+    @apply text-base xs:text-lg sm:text-xl md:text-2xl xl:text-3xl;
 }
 
 .h6 {
-    @apply tracking-normal text-sm xs:text-base sm:text-lg md:text-xl xl:text-2xl;
+    @apply text-sm xs:text-base sm:text-lg md:text-xl xl:text-2xl;
 }
 
 .h7 {
-    @apply tracking-normal text-xs xs:text-sm sm:text-base md:text-lg xl:text-xl;
+    @apply text-xs xs:text-sm sm:text-base md:text-lg xl:text-xl;
 }
 
 .des {
@@ -84,7 +78,7 @@ th {
 }
 
 .btn-secondary {
-    @apply btn font-semibold tracking-wider border border-primary text-primary hover:bg-primary hover:bg-opacity-90;
+    @apply btn font-semibold tracking-wider border border-primary text-primary hover:bg-primary hover:text-white hover:bg-opacity-90;
 }
 
 .btn-outline {
@@ -138,9 +132,9 @@ td {
 }
 
 .note-editor.note-frame {
-    @apply bg-light;
+    @apply bg-body;
 }
 
 .note-editable {
-    @apply !bg-light;
+    @apply !bg-body;
 }

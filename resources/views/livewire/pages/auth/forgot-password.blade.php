@@ -29,7 +29,7 @@ new #[Layout('layouts.guest')] class extends Component {
 }; ?>
 
 <main>
-    <x-breadcrumb :title="'Forgot Password'" :items="[['label' => 'Home', 'url' => route('home')], ['label' => 'Password Reset']]" />
+    <x-common.breadcrumb :title="'Forgot Password'" :items="[['label' => 'Home', 'url' => route('home')], ['label' => 'Password Reset']]" />
     <section class="py-8 md:py-12 xl:py-16">
         <div class="container flex-center">
             <form class="w-full max-w-md p-8 space-y-3.5 border-0.25" wire:submit="sendPasswordResetLink">
